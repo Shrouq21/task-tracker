@@ -54,7 +54,7 @@ public class Task {
     }
     @Override
     public String toString(){
-return  "id: "+id+"\ndescription: "+description+"\nstatus: "+status+"\ncreatedAt: "+createdAt+"\nupdatedAt: "+updatedAt;
+return  id+"|"+description+"|"+status+"|"+createdAt+"|"+updatedAt;
 
 
     }
