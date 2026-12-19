@@ -56,7 +56,16 @@ public class Task {
     public String toString(){
 return  id+"|"+description+"|"+status+"|"+createdAt+"|"+updatedAt;
     }
-
+    private  String escapeJson(String value){
+        value=  value.replace("\\","\\\\");
+        value=value.replace("\"","\\\"");
+        return value;
+    }
+    public  String unescapeJson(String value){
+        value=  value.replace("\\\\","\\");
+        value=value.replace("\\\"","\"");
+        return value;
+    }
     public String toJson(){
         return """
                 {
@@ -66,7 +75,7 @@ return  id+"|"+description+"|"+status+"|"+createdAt+"|"+updatedAt;
                  "createdAt": "%s",
                  "updatedAt": "%s"
                  }
-                """.formatted(id,description,status,createdAt,updatedAt);
+                """.formatted(id,escapeJson(description),status,createdAt,updatedAt);
     }
 
 
