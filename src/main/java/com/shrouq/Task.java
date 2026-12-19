@@ -55,8 +55,20 @@ public class Task {
     @Override
     public String toString(){
 return  id+"|"+description+"|"+status+"|"+createdAt+"|"+updatedAt;
-
-
     }
+
+    public String toJson(){
+        return """
+                {
+                "id":%d,
+                "description":"%s",
+                 "status":"%s",
+                 "createdAt": "%s",
+                 "updatedAt": "%s"
+                 }
+                """.formatted(id,description,status,createdAt,updatedAt);
+    }
+
+
 
 }
