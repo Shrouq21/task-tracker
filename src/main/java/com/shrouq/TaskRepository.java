@@ -3,6 +3,7 @@ package com.shrouq;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -80,6 +81,44 @@ public void save() throws IOException {
 }
 
 public void load() throws IOException {
+    String data;
+    if(Files.exists(Path.of("tasks.json"))){
+        data=Files.readString(Path.of("tasks.json"));
+        int start=data.indexOf("\"nextId\"");
+        int end=data.indexOf(":",start)+1;
+        int newLine=data.indexOf("\n",start);
+        int nextId=Integer.parseInt(data.substring(end,data.lastIndexOf(",",newLine)).trim());
+        int startId=1;
+        int pos=0;
+        this.nextId=nextId;
+
+        while(true) {
+            int startid=data.indexOf("\"id\"",pos);
+            if(startid==-1)break;
+            int startDesc=data.indexOf("\"description\"",startid);
+            int startStatus=data.indexOf("\"status\"",startid);
+            int startCreatedAt=data.indexOf("\"createdAt\"",startid);
+            int startUpdatedAt=data.indexOf("\"updatedAt\"",startid);
+            int idLine=data.indexOf("\n",startid);
+            int descLine=data.indexOf("\n",startDesc);
+            int statusLine=data.indexOf("\n",startStatus);
+            int createdAtLine=data.indexOf("\n",startCreatedAt);
+            int updatedAtLine=data.indexOf("\n",startUpdatedAt);
+            int id=Integer.parseInt(data.substring(data.indexOf(":",startid)+1,data.lastIndexOf(",",idLine)).trim());
+            String desc=data.substring(data.indexOf(":",startDesc)+2,data.lastIndexOf("\"",descLine)).trim();
+            String status=data.substring(data.indexOf(":",startStatus)+2,data.lastIndexOf("\"",statusLine)).trim();
+            String createdAt=data.substring(data.indexOf(":",startCreatedAt)+2,data.lastIndexOf("\"",createdAtLine)).trim();
+            int close=data.indexOf("}",startUpdatedAt);
+            String updatedAt=data.substring(data.indexOf(":",startUpdatedAt)+2,data.lastIndexOf("\"",close)).trim();
+//            System.out.println("""
+//                       %d|%s|%s|%s|%s
+//                        """.formatted(id,desc,status,createdAt,updatedAt));
+           pos=startid+1;
+
+            mp.put(id,new Task(id,desc,TaskStatus.valueOf(status),LocalDateTime.parse(createdAt),LocalDateTime.parse(updatedAt)));
+
+        }
+    }
 }
 
 

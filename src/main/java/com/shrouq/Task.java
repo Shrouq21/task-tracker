@@ -18,7 +18,7 @@ public class Task {
 
     public Task(int id, String description, TaskStatus status, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.id = id;
-        this.description = description;
+        this.description = unescapeJson(description);
         this.status = status;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
@@ -72,8 +72,8 @@ return  id+"|"+description+"|"+status+"|"+createdAt+"|"+updatedAt;
                 "id":%d,
                 "description":"%s",
                  "status":"%s",
-                 "createdAt": "%s",
-                 "updatedAt": "%s"
+                 "createdAt":"%s",
+                 "updatedAt":"%s"
                  }
                 """.formatted(id,escapeJson(description),status,createdAt,updatedAt);
     }
