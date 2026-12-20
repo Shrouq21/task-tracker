@@ -13,40 +13,52 @@ public class TaskRepository {
     private int nextId = 1;
     private Map<Integer, Task> mp;
 
-    public TaskRepository() {
+    public TaskRepository() throws IOException {
         mp = new TreeMap<>();
+        load();
     }
 
-    public Task add(String desc) {
+    public Task add(String desc) throws IOException {
+      //  load();
         Task t = new Task(nextId, desc);
         mp.put(nextId++, t);
+        save();
         return t;
     }
 
-    public Task findById(int id) {
+    public Task findById(int id) throws IOException {
+       // load();
         if (!mp.containsKey(id)) throw new TaskNotFoundException(id);
         return mp.get(id);
     }
 
-    public void updateDesc(int id, String desc) {
+    public void updateDesc(int id, String desc) throws IOException {
+       // load();
         findById(id).setDescription(desc);
+        save();
     }
 
-    public void updateStatus(int id, TaskStatus status) {
+    public void updateStatus(int id, TaskStatus status) throws IOException {
+      //  load();
         findById(id).setStatus(status);
+        save();
     }
 
-    public void delete(int id) {
+    public void delete(int id) throws IOException {
+      //  load();
         if (mp.remove(id) == null) throw new TaskNotFoundException(id);
+        save();
         //remove and check
     }
 
-    public List<Task> findAll() {
+    public List<Task> findAll() throws IOException {
+      //  load();
         List<Task> tasks = new ArrayList<>(mp.values());
         return tasks;
     }
 
-    public List<Task> findByStatus(TaskStatus status) {
+    public List<Task> findByStatus(TaskStatus status) throws IOException {
+       // load();
         List<Task> tasks = new ArrayList<>();
         for (Task t : mp.values()) {
             if (t.getStatus() == status) {
@@ -77,6 +89,7 @@ public class TaskRepository {
         return sb.toString();
     }
 public void save() throws IOException {
+      //  load();
     Files.writeString(Path.of("tasks.json"),toJson());
 }
 

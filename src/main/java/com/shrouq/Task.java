@@ -12,7 +12,7 @@ public class Task {
     public Task(int id, String description) {
         this.id = id;
         status = TaskStatus.TODO;
-        this.description = description;
+        this.description =description;
         createdAt = updatedAt = LocalDateTime.now();
     }
 

@@ -7,27 +7,42 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Main {
-    static void main() throws IOException {
-TaskRepository t=new TaskRepository();
-t.load();
-List<Task>t1=t.findAll();
-for(Task x1:t1){
-    System.out.println(x1);
-}
-//
-//
-//while(true){
-//    Scanner s=new Scanner(System.in);
-//    System.out.println("Enter your task description\n");
-//    String desc=s.nextLine();
-//    t.add(desc);
-//    t.save();
-//
-//    List<Task> tasks=t.findAll();
-//    for(Task x:tasks){
-//        System.out.println(x);
-//    }
-//    System.out.println("\n");
+    static void main(String[]args) throws IOException {
+        TaskRepository t =new TaskRepository();
+        switch(args[0]){
+            case "add":
+                t.add(args[1]);
+                break;
+            case "findById":
+                System.out.println( t.findById(Integer.parseInt(args[1])));
+                break;
+            case "update":
+                t.updateDesc(Integer.parseInt(args[1]),args[2]);
+                break;
+            case "mark-in-progress":
+               t.updateStatus(Integer.parseInt(args[1]),TaskStatus.IN_PROGRESS);
+               break;
+            case "mark-done":
+                t.updateStatus(Integer.parseInt(args[1]),TaskStatus.DONE);
+                break;
+            case "mark-todo":
+                t.updateStatus(Integer.parseInt(args[1]),TaskStatus.TODO);
+                break;
+            case "list":
+                List<Task>task;
+                if(args.length>1){
+                   task = t.findByStatus(TaskStatus.valueOf(args[1].toUpperCase()));}
+                else {
+                    task = t.findAll();
+                }
+                for (Task x : task) System.out.println(x);
+                break;
+            case "delete":
+                t.delete(Integer.parseInt(args[1]));
+                break;
+
+
+        }
 }
 
 
